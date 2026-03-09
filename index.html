@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Abandonment Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">🛒 Cart Abandonment Predictor</span>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Statistics Section -->
+        <div class="row mb-5">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Total Samples</h6>
+                    <h3 id="total-samples">--</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Abandoned</h6>
+                    <h3 id="abandoned-count" class="text-danger">--</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Completed</h6>
+                    <h3 id="completed-count" class="text-success">--</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Model Accuracy</h6>
+                    <h3 id="accuracy" class="text-primary">--</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Prediction Form -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Make a Prediction</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="prediction-form">
+                            <div id="form-inputs"></div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
+                                Predict
+                            </button>
+                        </form>
+
+                        <!-- Prediction Result -->
+                        <div id="result" class="mt-4" style="display: none;">
+                            <div class="alert alert-info">
+                                <h5 id="result-title">Result</h5>
+                                <p id="result-text"></p>
+                                <div class="progress mt-3" style="height: 25px;">
+                                    <div id="progress-bar" class="progress-bar" style="width: 0%;">
+                                        <span id="confidence-text">0%</span>
+                                    </div>
+                                </div>
+                                <small class="d-block mt-2" id="result-details"></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Model Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="confusionMatrix" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">Feature Importance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="featureImportance" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information -->
+        <div class="row mt-5 mb-5">
+            <div class="col-12">
+                <div class="card shadow-sm bg-light">
+                    <div class="card-body">
+                        <h6 class="card-title">📊 About This Model</h6>
+                        <p class="card-text small">
+                            This machine learning model predicts whether a customer will abandon their shopping cart based on session behavior and customer metrics.
+                        </p>
+                        <p class="card-text small mb-0">
+                            <strong>Features:</strong> Session Duration, Items in Cart, Price Range, Customer Segment, Discount Usage, Past Purchases
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
